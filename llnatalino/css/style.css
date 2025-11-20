@@ -1,0 +1,203 @@
+:root{
+  --bg:#faf4ef;
+  --accent:#b71c1c;
+  --accent-dark:#8f1414;
+  --green:#1b5e20;
+  --card:#ffffff;
+  --muted:#666666;
+  --shadow: 0 6px 18px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --topbar-height: 60px;
+}
+
+/* Reset rápido */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Topbar fixa com botão lateral (carrinho e whatsapp) */
+.topbar{
+  position:fixed;
+  top:0; left:0; right:0;
+  height:var(--topbar-height);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 14px;
+  background:rgba(255,255,255,0.94);
+  backdrop-filter: blur(6px);
+  z-index:60;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+/* link carrinho à esquerda */
+.left-fixed{
+  position:fixed;
+  left:12px;
+  top:12px;
+  background:var(--card);
+  padding:8px 12px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+  text-decoration:none;
+  color:var(--accent-dark);
+  font-weight:700;
+  z-index:70;
+}
+
+/* botão fixo whatsapp à direita */
+.whatsapp-fixed{
+  position:fixed;
+  right:12px;
+  top:12px;
+  background:var(--card);
+  padding:10px;
+  border-radius:999px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  color:var(--green);
+  z-index:70;
+}
+
+/* navegação */
+.nav{display:flex;align-items:center;gap:12px}
+.logo-btn{background:none;border:0;font-weight:700;color:var(--accent);font-size:18px;text-decoration:none}
+.nav-list{list-style:none;display:flex;gap:14px;margin:0;padding:0}
+.nav-list a{color:var(--muted);text-decoration:none;font-weight:600}
+.nav-toggle{display:none;border:0;background:none;font-size:20px}
+
+/* BANNER: área geral */
+.banner{
+  margin-top:var(--topbar-height);
+  width:100%;
+  /* altura definida para o banner; ajustável */
+  height:550px;
+  padding:16px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* inner que contém a imagem — manter tamanho 100% do banner e overflow controlado */
+.banner-inner{
+  width:100%;
+  height:100%;
+  border-radius:calc(var(--radius) - 2px);
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(90deg, rgba(183,28,28,0.04), rgba(27,94,32,0.02));
+  box-shadow:var(--shadow);
+}
+
+/* imagem do banner (use <img class="banner-img"> dentro da .banner-inner) */
+.banner-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;       /* preenche sem distorcer */
+  object-position:center; /* centraliza o foco */
+  display:block;
+}
+
+/* texto hero abaixo do banner */
+.hero-text{padding:22px;text-align:center;font-size:18px;color:#222}
+
+/* Seções de menu e layout dos cards */
+.menu-section{padding:22px}
+.section-title{text-align:center;font-size:20px;margin-bottom:12px;color:var(--accent)}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+
+/* cartão do item */
+.menu-item{
+  background:var(--card);
+  padding:12px;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+
+/* imagem do card */
+.menu-item img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:8px;
+  margin-bottom:8px;
+  display:block;
+}
+
+/* título, preço e botão */
+.menu-item h3{margin:0 0 6px 0;font-size:16px}
+.menu-item .price{margin:0 0 10px 0;font-weight:700}
+.add-btn{
+  margin-top:auto;
+  padding:8px 10px;
+  border-radius:10px;
+  border:0;
+  background:var(--accent);
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  width:100%;
+}
+.menu-item:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,0.08)}
+
+/* Footer */
+.site-footer{padding:18px;text-align:center;color:#666;margin-top:30px}
+
+/* CART (cart.html) styles */
+.cart-main{padding:14px;max-width:1100px;margin:20px auto 60px}
+.cart-wrapper{display:flex;gap:20px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.cart-container{flex:1;min-width:320px;max-width:760px}
+.cart-summary-box{width:320px;background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+
+.cart-row{display:flex;gap:12px;align-items:center;padding:12px;background:var(--card);border-radius:10px;margin-bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,0.04)}
+.cart-row img{width:92px;height:92px;object-fit:cover;border-radius:8px}
+.qty-controls{display:flex;gap:6px;align-items:center;margin-top:8px}
+.qty-controls button{padding:6px 8px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.remove{background:transparent;border:0;color:var(--accent);cursor:pointer;font-weight:700;margin-left:12px}
+
+.summary-line{margin:6px 0;color:var(--muted)}
+.primary{background:var(--green);color:white;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+.secondary{background:#eee;color:#333;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+
+/* small screens / responsive */
+@media (max-width: 900px){
+  .banner{height:200px}
+  .menu-item img{height:140px}
+  .cart-row img{width:78px;height:78px}
+  .nav-list{display:none;position:absolute;top:var(--topbar-height);left:0;right:0;background:rgba(255,255,255,0.98);flex-direction:column;padding:12px}
+  .nav-toggle{display:block}
+  .cart-summary-box{width:100%}
+}
+
+@media (max-width: 480px){
+  .banner{height:150px;padding:10px}
+  .banner-inner{border-radius:10px}
+  .menu-item img{height:120px}
+  .topbar{height:56px}
+  .left-fixed{left:8px;top:8px;padding:6px 10px}
+  .whatsapp-fixed{right:8px;top:8px;padding:8px}
+}
+
+/* utility: center small text */
+.centered{text-align:center}
+
+/* accessibility: focus styles */
+a:focus, button:focus { outline: 3px solid rgba(27,94,32,0.12); outline-offset: 2px; }
+
+/* small helpers */
+.hidden { display:none !important; }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carrinho - LL Confeitaria</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" type="image/png" href="../img/icon.png" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="left-fixed" href="index.html">Início</a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="logo-btn" href="index.html">LL Confeitaria</a>
+    </nav>
+    <a class="whatsapp-fixed" id="whatsapp-link" href="#" aria-label="WhatsApp">
+      <!-- ícone simples -->
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.52 3.48C18.18 1.14 14.86 0 11.5 0 5.34 0 .5 4.84.5 11.01c0 1.95.49 3.86 1.44 5.56L0 24l7.66-2.07c1.57.43 3.2.66 4.84.66 6.16 0 10.99-4.84 10.99-11.01 0-3.37-1.14-6.69-3.47-8.76zM11.5 20.45c-1.41 0-2.79-.38-4.01-1.09l-.29-.18-4.55 1.23 1.23-4.44-.19-.3c-.7-1.12-1.08-2.41-1.08-3.77 0-4.94 4.03-8.96 8.99-8.96 2.4 0 4.66.94 6.36 2.64 1.7 1.7 2.64 3.96 2.64 6.36 0 4.96-4.02 8.99-8.99 8.99z" fill="currentColor"/></svg>
+    </a>
+  </header>
+
+  <main class="cart-main">
+    <!-- Banner: usa ../img porque cart.html está em pasta anterior em relação à pasta img -->
+    <section class="banner">
+      <div class="banner-inner">
+        <img src="../img/bannercarrinho3.png" alt="Banner LL Confeitaria" class="banner-img">
+      </div>
+    </section>
+
+    <h1 class="centered" style="margin-top:18px">Ho ho ho! 🎅🏻 Faça seu pedido</h1>
+
+    <div class="cart-wrapper" style="margin-top:12px; padding: 0 14px;">
+      <div id="cart-items" class="cart-container">
+        <!-- itens renderizados aqui pelo cart.js -->
+      </div>
+
+      <div class="cart-summary-box">
+        <p class="summary-line">Subtotal: <span id="subtotal">R$0,00</span></p>
+        <p class="summary-line">Taxa fixa (opcional): <span id="fee">R$0,00</span></p>
+        <h3>Total: <span id="cart-total">R$0,00</span></h3>
+        <div class="cart-actions" style="display:flex;gap:8px;margin-top:12px">
+          <button id="clear-cart" class="secondary">Limpar carrinho</button>
+          <button id="finalize-btn" class="primary">Finalizar encomenda</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>LL Confeitaria Artesanal Autoral</p>
+    <p>Projeto criado pela empresa VK Dev - (11) 98770-8660</p>
+  </footer>
+
+  <script src="../script/carrinho.js"></script>
+</body>
+</html>
